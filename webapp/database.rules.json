@@ -1,0 +1,64 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "$uid === auth.uid"
+      }
+    },
+    "devices": {
+      "$deviceId": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "doctor_patients": {
+      "$doctorId": {
+        ".read": "$doctorId === auth.uid",
+        ".write": "$doctorId === auth.uid"
+      }
+    },
+    "doctor_alerts": {
+      "$doctorId": {
+        ".read": "$doctorId === auth.uid",
+        ".write": true
+      }
+    },
+    "doctor_messages": {
+      "$patientId": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "doctor_notes": {
+      "$patientId": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "prescriptions": {
+      "$patientId": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "appointments": {
+      "$date": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "patient_appointments": {
+      "$patientId": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "patient_replies": {
+      "$patientId": {
+        ".read": true,
+        ".write": true
+      }
+    }
+  }
+}

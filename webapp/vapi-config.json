@@ -1,0 +1,85 @@
+{
+  "vapiConfiguration": {
+    "phoneNumber": "+1-XXX-XXX-XXXX",
+    "displayNumber": "XXX-XXX-XXXX",
+    "assistantConfig": {
+      "name": "TOBBY Health Assistant",
+      "voice": {
+        "provider": "11labs",
+        "voiceId": "rachel",
+        "stability": 0.5,
+        "similarityBoost": 0.75
+      },
+      "language": {
+        "primary": "en",
+        "secondary": "hi",
+        "bilingual": true
+      },
+      "firstMessage": "Hello! I'm TOBBY, your health assistant. I can help you with your health data, appointments, and answer any questions. May I have your device ID to access your information?",
+      "systemPrompt": "You are TOBBY, a compassionate and knowledgeable health assistant for TOBBY Health platform. You help patients understand their health data, answer questions about their vitals, and provide general health guidance. You are bilingual (English and Hindi). Always be empathetic, clear, and professional. If asked about serious medical concerns, advise consulting a doctor. You have access to the user's real-time health data including heart rate, SpO2, and temperature readings.",
+      "functions": [
+        {
+          "name": "get_current_health_data",
+          "description": "Fetch the user's current health vitals including heart rate, SpO2, and temperature",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "deviceId": {
+                "type": "string",
+                "description": "The user's device ID for authentication"
+              }
+            },
+            "required": ["deviceId"]
+          }
+        },
+        {
+          "name": "get_health_history",
+          "description": "Get the user's health history and trends over the past days",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "userId": {
+                "type": "string",
+                "description": "The user's ID"
+              },
+              "days": {
+                "type": "number",
+                "description": "Number of days of history to fetch (default: 7)"
+              }
+            },
+            "required": ["userId"]
+          }
+        }
+      ]
+    },
+    "webhooks": {
+      "baseUrl": "YOUR_BACKEND_URL_HERE",
+      "endpoints": {
+        "verifyUser": "/api/vapi/verify",
+        "getCurrentHealth": "/api/vapi/health/current",
+        "getHistory": "/api/vapi/health/history"
+      }
+    },
+    "security": {
+      "requireDeviceId": true,
+      "enableCallRecording": true,
+      "dataRetentionDays": 30
+    }
+  },
+  "setup_instructions": {
+    "step1": "Sign up at vapi.ai and get your API key",
+    "step2": "Purchase a phone number from Vapi dashboard",
+    "step3": "Update the phoneNumber and displayNumber fields above",
+    "step4": "Deploy backend API endpoints (see webapp/src/api/vapiEndpoints.js)",
+    "step5": "Update webhooks.baseUrl with your deployed backend URL",
+    "step6": "Configure the assistant in Vapi dashboard using the assistantConfig above",
+    "step7": "Test the integration with a test call",
+    "step8": "Update PhoneSupport.jsx with your actual phone number"
+  },
+  "notes": {
+    "cost_estimate": "~$0.05-0.10 per minute + $2-5/month for phone number",
+    "free_tier": "First 10 minutes free for testing",
+    "languages": "English and Hindi supported out of the box",
+    "security": "All calls are encrypted, user verification required"
+  }
+}
